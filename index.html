@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lulu Fasna &amp; Saleem</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri (Arabic Calligraphy style), Cormorant Garamond (Luxury Serif), Montserrat (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for built-in ambient wedding melody fallback -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#0B3B2E',
+                        emeraldRich: '#115240',
+                        goldPrimary: '#C5A059',
+                        goldLight: '#E5CE9A',
+                        goldDark: '#9A7836',
+                        ivory: '#FCFBF7',
+                        sand: '#F4F0E6',
+                        charcoal: '#2C2C2C'
+                    },
+                    fontFamily: {
+                        arabic: ['"Amiri"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'islamic-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c5a059' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #FCFBF7;
+            color: #2C2C2C;
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .arch-frame {
+            border-radius: clamp(120px, 24vw, 250px) clamp(120px, 24vw, 250px) 12px 12px;
+        }
+
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .gold-divider::before,
+        .gold-divider::after {
+            content: "";
+            height: 1px;
+            width: clamp(32px, 8vw, 72px);
+            background: linear-gradient(90deg, transparent, #C5A059, transparent);
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FCFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9A7836;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #C5A059 0%, #DFC387 50%, #B38D46 100%);
+            background-size: 200% auto;
+            transition: all 0.4s ease;
+        }
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(197, 160, 89, 0.4);
+        }
+
+        /* Luxury 4-Flap Envelope Reveal */
+        #curtain-overlay {
+            background: radial-gradient(circle at center, #0E4838 0%, #06211A 100%);
+            perspective: 1600px;
+            width: 100dvw;
+            height: 100dvh;
+            transition: opacity 1.5s ease 3s;
+        }
+        .env-flap {
+            position: absolute;
+            inset: 0;
+            background-color: #DCE5EF;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.65) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(155,175,200,0.35) 0%, transparent 55%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23b6c6d8' fill-opacity='0.18'%3E%3Ccircle cx='20' cy='30' r='1.5'/%3E%3Ccircle cx='80' cy='15' r='1'/%3E%3Ccircle cx='50' cy='70' r='1.5'/%3E%3Ccircle cx='100' cy='90' r='1.2'/%3E%3Ccircle cx='15' cy='95' r='1'/%3E%3C/g%3E%3C/svg%3E");
+            transition: transform 4.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 2s ease 2s;
+            will-change: transform;
+        }
+        .env-left {
+            clip-path: polygon(0 0, 50.2% 50%, 0 100%);
+            background-color: #D2DCE8;
+            filter: drop-shadow(4px 0 12px rgba(30, 45, 65, 0.25));
+            z-index: 2;
+        }
+        .env-right {
+            clip-path: polygon(100% 0, 49.8% 50%, 100% 100%);
+            background-color: #CFD9E6;
+            filter: drop-shadow(-4px 0 12px rgba(30, 45, 65, 0.25));
+            z-index: 2;
+        }
+        .env-bottom {
+            clip-path: polygon(0 100%, 50% 49.8%, 100% 100%);
+            background-color: #D8E2ED;
+            filter: drop-shadow(0 -6px 14px rgba(30, 45, 65, 0.22));
+            z-index: 3;
+        }
+        .env-top {
+            clip-path: polygon(0 0, 100% 0, 50% 50.2%);
+            background-color: #E2EAF3;
+            filter: drop-shadow(0 8px 18px rgba(25, 40, 60, 0.28));
+            z-index: 4;
+        }
+
+        .env-gold-lines {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .curtain-open .env-top {
+            transform: translateY(-105%) rotateX(25deg);
+            opacity: 0;
+        }
+        .curtain-open .env-bottom {
+            transform: translateY(105%) rotateX(-25deg);
+            opacity: 0;
+        }
+        .curtain-open .env-left {
+            transform: translateX(-105%);
+            opacity: 0;
+        }
+        .curtain-open .env-right {
+            transform: translateX(105%);
+            opacity: 0;
+        }
+        .curtain-open .env-gold-lines {
+            opacity: 0;
+        }
+        .curtain-open #curtain-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.7);
+            pointer-events: none;
+        }
+        .curtain-open {
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .wax-seal-outer {
+            border-radius: 53% 47% 50% 50% / 47% 52% 48% 53%;
+            background: radial-gradient(circle at 30% 25%, #DCE8F6 0%, #B7C9DF 38%, #8FA6C2 76%, #6F86A3 100%);
+            box-shadow:
+                0 16px 32px rgba(28, 42, 60, 0.48),
+                0 4px 10px rgba(28, 42, 60, 0.35),
+                inset 4px 5px 10px rgba(255, 255, 255, 0.72),
+                inset -5px -6px 12px rgba(72, 92, 118, 0.65);
+            animation: wax-float 3.4s ease-in-out infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .wax-seal-outer:hover {
+            transform: scale(1.06);
+        }
+        .wax-seal-rim {
+            background: linear-gradient(145deg, #8DA3BE 0%, #D9E4F2 42%, #9AB0CA 72%, #6E84A0 100%);
+            box-shadow:
+                inset 2px 3px 6px rgba(58, 76, 98, 0.65),
+                inset -2px -2px 5px rgba(255, 255, 255, 0.68),
+                0 1px 2px rgba(255, 255, 255, 0.45);
+        }
+        .wax-seal-inner {
+            background: radial-gradient(circle at 35% 30%, #DCE6F2 0%, #B8CAE0 55%, #95ABC5 100%);
+            box-shadow:
+                inset 3px 4px 9px rgba(58, 76, 98, 0.5),
+                inset -2px -2px 6px rgba(255, 255, 255, 0.6);
+        }
+        .wax-gold-text {
+            color: #A8874A;
+            text-shadow:
+                0px 1px 1px rgba(255, 255, 255, 0.75),
+                0px -0.5px 0.5px rgba(82, 60, 22, 0.45);
+        }
+        @keyframes wax-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        @keyframes music-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.55); }
+            70% { box-shadow: 0 0 0 12px rgba(197, 160, 89, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        }
+        .music-playing {
+            animation: music-pulse 2s infinite;
+        }
+
+        .safe-bottom-music {
+            bottom: max(1.25rem, env(safe-area-inset-bottom));
+            right: max(1.25rem, env(safe-area-inset-right));
+        }
+
+        .safe-top-nav {
+            padding-top: max(1rem, env(safe-area-inset-top));
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-emeraldDeep selection:text-goldLight overflow-hidden" id="main-body">
+
+    <!-- Background Music Audio Element -->
+    <audio id="bg-music" src="./lulu.mp3.mpeg" loop preload="auto"></audio>
+
+    <!-- Floating Music Toggle Button -->
+    <button id="music-toggle-btn" onclick="toggleMusic(event)" aria-label="Toggle background music"
+        class="fixed safe-bottom-music z-[120] w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-emeraldDeep/95 backdrop-blur-md border border-goldPrimary/70 text-goldLight shadow-2xl flex items-center justify-center transition-all duration-500 opacity-0 translate-y-4 pointer-events-none hover:scale-105 hover:bg-emeraldRich focus:outline-none">
+        <i id="music-icon" class="fa-solid fa-volume-xmark text-sm"></i>
+    </button>
+
+    <!-- Luxury 4-Flap Envelope Overlay -->
+    <div id="curtain-overlay" onclick="openCurtains()" class="fixed inset-0 z-[100] cursor-pointer select-none overflow-hidden" aria-label="Tap to open wedding invitation">
+        <div class="env-flap env-left"></div>
+        <div class="env-flap env-right"></div>
+        <div class="env-flap env-bottom"></div>
+        <div class="env-flap env-top"></div>
+
+        <svg class="env-gold-lines w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line x1="0" y1="0" x2="50" y2="50" stroke="rgba(197, 160, 89, 0.65)" stroke-width="0.28" />
+            <line x1="100" y1="0" x2="50" y2="50" stroke="rgba(197, 160, 89, 0.65)" stroke-width="0.28" />
+            <line x1="0" y1="100" x2="50" y2="50" stroke="rgba(197, 160, 89, 0.55)" stroke-width="0.24" />
+            <line x1="100" y1="100" x2="50" y2="50" stroke="rgba(197, 160, 89, 0.55)" stroke-width="0.24" />
+        </svg>
+
+        <div id="curtain-seal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[110] transition-all duration-500 flex flex-col items-center text-center px-4">
+            <div class="wax-seal-outer relative w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 flex items-center justify-center">
+                <div class="wax-seal-rim w-[80%] h-[80%] rounded-full flex items-center justify-center p-1">
+                    <div class="wax-seal-inner relative w-full h-full rounded-full border border-[#8A6D3B]/45 flex flex-col items-center justify-center">
+                        <i class="fa-solid fa-spa wax-gold-text text-[11px] sm:text-xs mb-1 opacity-90"></i>
+                        <span class="wax-gold-text font-serif text-xs sm:text-sm lg:text-base font-bold uppercase tracking-[0.2em] leading-[1.3]">
+                            Tap<br>To<br>Open
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent safe-top-nav pb-4 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#home" class="font-serif text-2xl sm:text-3xl font-semibold tracking-wider text-goldLight drop-shadow">
+                L &amp; S
+            </a>
+            <div class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-[0.2em] font-medium text-ivory/90">
+                <a href="#bismillah" class="hover:text-goldLight transition">Invitation</a>
+                <a href="#story" class="hover:text-goldLight transition">Our Journey</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-goldLight text-xl p-3 -mr-2 focus:outline-none" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden mt-3 bg-emeraldDeep/95 backdrop-blur-md border border-goldPrimary/30 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
+            <a href="#bismillah" class="block text-sm uppercase tracking-widest text-ivory hover:text-goldLight mobile-link py-1">Invitation</a>
+            <a href="#story" class="block text-sm uppercase tracking-widest text-ivory hover:text-goldLight mobile-link py-1">Our Journey</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative min-h-[100dvh] flex items-center justify-center bg-emeraldDeep text-ivory overflow-hidden px-3 sm:px-6 pt-24 pb-16 lg:py-24">
+        <div class="absolute inset-0 bg-islamic-pattern opacity-60"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(197,160,89,0.18)_0%,rgba(11,59,46,0.95)_75%)]"></div>
+
+        <div class="relative z-10 max-w-2xl xl:max-w-3xl w-full border border-goldPrimary/40 arch-frame p-2.5 sm:p-5 bg-emeraldDeep/40 backdrop-blur-sm shadow-2xl">
+            <div class="border border-goldPrimary/60 arch-frame px-4 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20 text-center relative">
+                <p class="font-arabic text-2xl sm:text-4xl text-goldLight mb-3 tracking-wide leading-relaxed">
+                    بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+                </p>
+                <p class="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-ivory/75 mb-7 sm:mb-8">
+                    In the name of Allah, the Most Gracious, the Most Merciful
+                </p>
+
+                <p class="font-serif italic text-lg sm:text-xl text-goldLight/90 mb-3 sm:mb-4">
+                    Together with their families
+                </p>
+
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-medium tracking-wide text-ivory leading-tight break-words">
+                    Lulu Fasna
+                    <span class="block font-arabic text-2xl sm:text-4xl text-goldPrimary my-1">&amp;</span>
+                    Saleem
+                </h1>
+
+                <div class="gold-divider my-7 sm:my-8">
+                    <i class="fa-solid fa-star-and-crescent text-goldPrimary text-sm"></i>
+                </div>
+
+                <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#bismillah" class="btn-gold w-full sm:w-auto px-8 py-3.5 rounded-full text-emeraldDeep font-semibold text-xs uppercase tracking-[0.2em] shadow-lg">
+                        Read Invitation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quranic Verse & Formal Invitation Section -->
+    <section id="bismillah" class="py-20 sm:py-28 px-4 bg-ivory relative overflow-hidden">
+        <div class="max-w-3xl mx-auto text-center fade-in-up">
+            <i class="fa-solid fa-spa text-goldPrimary text-2xl mb-6 opacity-80"></i>
+
+            <p class="font-arabic text-2xl sm:text-4xl text-emeraldDeep leading-[1.8] mb-5" dir="rtl">
+                وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+            </p>
+            <blockquote class="font-serif italic text-xl sm:text-2xl text-charcoal/85 leading-relaxed mb-3">
+                “And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.”
+            </blockquote>
+            <p class="text-xs uppercase tracking-[0.25em] text-goldDark font-semibold mb-14">
+                — Surah Ar-Rum (30:21)
+            </p>
+
+            <div class="bg-sand/60 border border-goldPrimary/30 rounded-3xl p-8 sm:p-12 shadow-sm">
+                <p class="text-xs uppercase tracking-[0.2em] text-goldDark font-medium mb-6">
+                    Cordially Invite You
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <p class="font-serif text-2xl text-emeraldDeep font-semibold">Lulu Fasna</p>
+                        <p class="text-xs uppercase tracking-widest text-charcoal/65 mt-1"></p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl text-emeraldDeep font-semibold">Saleem</p>
+                        <p class="text-xs uppercase tracking-widest text-charcoal/65 mt-1"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey / Story Section -->
+    <section id="story" class="py-20 sm:py-28 px-4 bg-sand/50 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center fade-in-up">
+                <div class="relative mx-auto w-full max-w-sm lg:max-w-md">
+                    <div class="arch-frame overflow-hidden border-2 border-goldPrimary/50 p-2 bg-ivory shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80"
+                             alt="Floral Wedding Arch"
+                             onerror="this.src='https://placehold.co/600x800/0B3B2E/E5CE9A?text=Lulu+Fasna+%26+Saleem'"
+                             class="w-full h-80 sm:h-96 object-cover arch-frame">
+                    </div>
+                </div>
+
+                <div class="text-center md:text-left space-y-5">
+                    <p class="text-xs uppercase tracking-[0.25em] text-goldDark font-semibold">Our Journey</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-emeraldDeep">Two Hearts, One Blessing</h2>
+                    <p class="text-charcoal/80 leading-relaxed font-light">
+                        With gratitude in our hearts and prayers for lifelong barakah, we celebrate the union of Lulu Fasna and Saleem in an atmosphere of grace, warmth, and timeless tradition.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emeraldDeep text-ivory/80 py-10 px-4 text-center border-t border-goldPrimary/30">
+        <p class="font-serif text-2xl text-goldLight tracking-wider">Lulu Fasna &amp; Saleem</p>
+        <p class="text-xs uppercase tracking-[0.2em] mt-2 text-ivory/60">May Allah Bless Their Union</p>
+    </footer>
+
+    <script>
+        const CUSTOM_MUSIC_URL = './lulu.mp3.mpeg';
+        const audioEl = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle-btn');
+        const musicIcon = document.getElementById('music-icon');
+
+        let isPlaying = false;
+        let synthInitialized = false;
+        let synthLoop = null;
+        let fallbackToSynth = false;
+
+        async function initRoyalWeddingSynth() {
+            if (synthInitialized || typeof Tone === 'undefined') return;
+            await Tone.start();
+
+            const harp = new Tone.PluckSynth({
+                attackNoise: 1.2,
+                dampening: 2600,
+                resonance: 0.96
+            }).toDestination();
+            harp.volume.value = -12;
+
+            const oud = new Tone.AMSynth({
+                harmonicity: 1.5,
+                envelope: { attack: 0.04, decay: 0.6, sustain: 0.25, release: 1.6 }
+            }).toDestination();
+            oud.volume.value = -16;
+
+            const melodyNotes = [
+                { note: 'A4', voice: 'harp', dur: '8n' },
+                { note: 'Bb4', voice: 'oud', dur: '4n' },
+                { note: 'A4', voice: 'harp', dur: '8n' },
+                { note: 'G4', voice: 'oud', dur: '4n' },
+                { note: 'F4', voice: 'harp', dur: '4n' },
+                { note: 'E4', voice: 'oud', dur: '4n' },
+                { note: 'C#5', voice: 'harp', dur: '8n' },
+                { note: 'A4', voice: 'oud', dur: '4n' },
+                { note: 'G4', voice: 'harp', dur: '8n' },
+                { note: 'F4', voice: 'oud', dur: '4n' },
+                { note: 'E4', voice: 'harp', dur: '4n' },
+                { note: 'D4', voice: 'oud', dur: '4n' },
+                { note: 'F4', voice: 'harp', dur: '8n' },
+                { note: 'A4', voice: 'oud', dur: '4n' },
+                { note: 'D5', voice: 'harp', dur: '8n' },
+                { note: 'C5', voice: 'oud', dur: '4n' },
+                { note: 'Bb4', voice: 'harp', dur: '4n' },
+                { note: 'A4', voice: 'oud', dur: '4n' },
+                { note: 'E4', voice: 'harp', dur: '8n' },
+                { note: 'C#4', voice: 'oud', dur: '4n' },
+                { note: 'E4', voice: 'harp', dur: '8n' }
+            ];
+
+            let step = 0;
+            Tone.Transport.bpm.value = 72;
+            synthLoop = new Tone.Loop((time) => {
+                const item = melodyNotes[step % melodyNotes.length];
+                if (item.voice === 'harp') {
+                    harp.triggerAttackRelease(item.note, item.dur, time);
+                } else {
+                    oud.triggerAttackRelease(item.note, item.dur, time);
+                }
+                step++;
+            }, '4n');
+
+            synthInitialized = true;
+        }
+
+        function setMusicUI(playing) {
+            isPlaying = playing;
+            if (playing) {
+                musicIcon.className = 'fa-solid fa-volume-high text-sm';
+                musicBtn.classList.add('music-playing');
+            } else {
+                musicIcon.className = 'fa-solid fa-volume-xmark text-sm';
+                musicBtn.classList.remove('music-playing');
+            }
+        }
+
+        async function playBackgroundMusic() {
+            const targetSrc = CUSTOM_MUSIC_URL || './lulu.mp3.mpeg';
+            if (!fallbackToSynth && audioEl) {
+                if (audioEl.getAttribute('src') !== targetSrc) {
+                    audioEl.src = targetSrc;
+                }
+                try {
+                    await audioEl.play();
+                    setMusicUI(true);
+                    return;
+                } catch (err) {
+                    fallbackToSynth = true;
+                }
+            }
+
+            try {
+                await initRoyalWeddingSynth();
+                if (typeof Tone !== 'undefined' && synthLoop) {
+                    synthLoop.start(0);
+                    await Tone.Transport.start();
+                    setMusicUI(true);
+                }
+            } catch (err) {
+                setMusicUI(false);
+            }
+        }
+
+        async function toggleMusic(event) {
+            if (event) event.stopPropagation();
+            if (isPlaying) {
+                if (audioEl && !audioEl.paused) {
+                    audioEl.pause();
+                }
+                if (typeof Tone !== 'undefined' && Tone.Transport.state === 'started') {
+                    Tone.Transport.pause();
+                }
+                setMusicUI(false);
+            } else {
+                await playBackgroundMusic();
+            }
+        }
+
+        function openCurtains() {
+            const overlay = document.getElementById('curtain-overlay');
+            const body = document.getElementById('main-body');
+            if (!overlay || overlay.classList.contains('curtain-open')) return;
+
+            overlay.classList.add('curtain-open');
+            playBackgroundMusic();
+
+            musicBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            musicBtn.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                body.classList.remove('overflow-hidden');
+                overlay.remove();
+            }, 4600);
+        }
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn?.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach((link) => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Navbar background on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('bg-emeraldDeep/95', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-emeraldDeep/95', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // Reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-in-up').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
